@@ -13,23 +13,11 @@ sub stock_list {
 	my ($stock_list, $cat_letters) = @_;
 
 	my @categories = @{$cat_letters};
+	my @stocks = @{$stock_list};
 
 	my %stock_counts;
 	for my $letter (@categories) {
-		$stock_counts{$letter} = 0;
-	}
-
-	my $letter_ix = 0;
-	my $letter = $categories[$letter_ix];
-
-	for my $stock_entry (@{$stock_list}) {
-		print $stock_entry, ", ", $letter, "\n";
-		if ($stock_entry =~ /^$letter/) {
-			$stock_counts{$letter}++;
-		} else {
-			$letter_ix++;
-			$letter = $categories[$letter_ix];
-		}
+		my @results = grep { /^$letter\w+\s(\d+)/ } @stocks;
 	}
 
 	print Dumper(\%stock_counts);
