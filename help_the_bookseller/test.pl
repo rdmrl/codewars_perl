@@ -25,7 +25,6 @@ subtest "basics" => sub {
     $b = [];
     $c = ['B', 'R', 'D', 'X'];
     testing($b, $c, '');
-    
 };
 
 done_testing();
